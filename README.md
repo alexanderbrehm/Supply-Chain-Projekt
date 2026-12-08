@@ -20,7 +20,23 @@ Die drei Eingabedateien liegen in `Projektdateien/`:
 * `DistanceMatrix.csv`
 * `Parameter.csv`
 
-### Baseline berechnen
+### Aufgabe 1: Baseline nach Faustregeln
+
+```bash
+.venv/bin/python run_rule_baseline.py        # Netz, Gewinn, Karte
+.venv/bin/python make_baseline_slides.py     # 4 Folien: slides/Baseline_Teil1.pptx
+```
+
+Fünf einfache Regeln (`scm/rule_baseline.py`): (1) Märkte nur bei positiver
+Marge, (2) Depot im margengewichteten Schwerpunkt, (3) Satelliten für Märkte
+mehr als 100 km vom nächsten Lager – nur wenn deren Marge die Fixkosten
+deckt, (4) Zuordnung zum nächsten Lager und Touren nach „nächster Nachbar“
+bis 8 h, (5) jeder Markt muss seinen Tourkostenanteil tragen.  Ergebnis:
+Depot 221, Satelliten 38, 83, 144, 336, 421, 572, 84 Märkte, 48 Fahrten/Woche,
+**2.192.346 EUR Jahresgewinn** (`results/baseline_regeln.json`).  Mit 80 km
+Radius: 2.102.382 EUR, mit 120 km: 2.212.730 EUR.
+
+### Baseline berechnen (erweitert)
 
 ```bash
 .venv/bin/python run_baseline.py
@@ -318,6 +334,7 @@ scm/
   data.py          Daten laden und validieren
   network.py       Netzwerk, Profitbewertung, Validierung
   routing.py       Savings, 2-opt, Held-Karp, Routenfeasibility
+  rule_baseline.py Aufgabe 1: Baseline nach fünf Faustregeln
   baseline.py      Analytische Baseline + lokale Verbesserung
   routes_pool.py   Routenpool für das MILP
   milp.py          Set-Partitioning-MILP mit HiGHS (starke Kopplung a ≤ z)

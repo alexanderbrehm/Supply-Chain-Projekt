@@ -256,7 +256,11 @@ def main() -> None:
             "candidate_count": len(base_candidates),
         }
 
-    save_json(out_dir / "robustness_summary.json", summary)
+    summary_path = out_dir / "robustness_summary.json"
+    if args.only is not None and summary_path.exists():
+        # Einzelszenario: übrige Szenarien aus der bestehenden Zusammenfassung behalten
+        summary = {**json.loads(summary_path.read_text()), **summary}
+    save_json(summary_path, summary)
     print(f"\nsummary saved to {out_dir / 'robustness_summary.json'}")
     print(f"total elapsed: {time.perf_counter()-t0:.1f}s")
 

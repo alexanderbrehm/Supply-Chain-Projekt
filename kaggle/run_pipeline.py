@@ -59,8 +59,9 @@ def write_checkpoint(out: Path) -> Path:
 
 def find_checkpoint(spec: str) -> Path | None:
     if spec == "auto":
-        hits = sorted(Path("/kaggle/input").rglob("checkpoint.zip")) if Path("/kaggle/input").exists() else []
-        return hits[-1] if hits else None
+        # .bin = umbenanntes Zip: Kaggle entpackt .zip-Dateien in Datasets automatisch
+        hits = [p for pat in ("checkpoint.bin", "checkpoint.zip") for p in Path("/kaggle/input").rglob(pat)]
+        return hits[0] if hits else None
     p = Path(spec)
     return p if p.exists() else None
 

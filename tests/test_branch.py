@@ -129,3 +129,29 @@ def test_satellite_leaves_cover_every_better_choice(monkeypatch):
     got = {z for _, z in leaves}
     assert {Z for Z, v in full.items() if v > lb + 25.0} <= got
     assert len(got) < len(full)
+
+
+@pytest.mark.parametrize("empty", [True, False])
+def test_leaf_search_survives_unfinished_warehouses(empty, monkeypatch):
+    """Abgebrochene Lagerprobleme (leer oder mit Teillösung) ändern das Ergebnis nicht."""
+    ws = (667, 61)
+    P, pick = small(ws, 7, 1)
+    monkeypatch.setattr(leaves_mod, "_P", P)
+    di = P.ids.index(ws[0])
+    want = max(brute(P, ws, pick), 0.0) - P.dep[di] - P.F[di, P.ids.index(ws[1])]
+    cut = []
+
+    def flaky(P, w, forb, plans, limit, log):
+        r = solve_single(P, w, forb, plans=plans, log=log)
+        if limit <= 1500:                      # erst der erneute Versuch bekommt genug Zeit
+            cut.append(w)
+            r.ub += 5e3
+            if empty:
+                r.lb, r.trips = 0.0, []
+        return r
+
+    monkeypatch.setattr(leaves_mod, "solve_single", flaky)
+    q = LeafSearch(P, -1e9, log=lambda *_: None)
+    assert q.run([(ws[0], (ws[1],))], Serial())
+    assert cut and q.limit > 1500
+    assert q.lb == pytest.approx(want, abs=2.0)

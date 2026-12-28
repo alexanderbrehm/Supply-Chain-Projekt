@@ -35,9 +35,19 @@ class LeafSearch:
     def __init__(self, P: Problem, lb: float, cache=None, log=print, limit=1500.0):
         self.P, self.lb, self.log, self.limit = P, lb, log, limit
         self.cache: dict[tuple[int, int], Single] = cache if cache is not None else {}
+        self.partial: list = []           # (Lager, Teillösung) nicht fertig gelöster Lager: nur Startpläne
+        self._reopen(lambda k, r: not r.trips)       # ohne Startlösung abgebrochen: neu rechnen
         self.best = None                  # (Depot, [(w, Marktmenge, km)])
         self.unsolved: list = []
+        self.nodes_done = 0
         self.proved = lb                  # am Ende bewiesen: kein geprüfter Fall liegt darüber
+
+    def _reopen(self, which) -> int:
+        """Nicht fertig gelöste Lager aus dem Zwischenspeicher nehmen; ihre Teillösung bleibt Startplan."""
+        ks = [k for k, r in self.cache.items() if r.ub > r.lb + 2 * MIP_TOL and which(k, r)]
+        for k in ks:
+            self.partial.append((k[0], self.cache.pop(k)))
+        return len(ks)
 
     def lookup(self, w: int, forb: int) -> Single | None:
         """Bekannter Wert; gilt auch, wenn die Lösung mit weniger Sperren die neuen Sperren schon einhält."""
@@ -64,9 +74,10 @@ class LeafSearch:
         """Tourenpläne bereits gelöster Lager, die Lager w auch fahren könnte (nächste zuerst)."""
         P = self.P
         near = sorted((float(P.data.d(w, v)), v, f) for (v, f), r in self.cache.items() if r.trips)
+        near = [(v, r) for v, r in self.partial if v == w and r.trips] + [(v, self.cache[v, f]) for _, v, f in near[:12]]
         out = []
-        for _, v, f in near[:12]:
-            p = [tuple(P.wh[v].stores[b] for b in _bits(m)) for m, _ in self.cache[v, f].trips]
+        for v, r in near:
+            p = [tuple(P.wh[v].stores[b] for b in _bits(m)) for m, _ in r.trips]
             if p not in out:
                 out.append(p)
         return out
@@ -87,7 +98,7 @@ class LeafSearch:
                 else:
                     yield k, r, lines
             for k in hard:
-                del self.cache[k]
+                self.partial.append((k[0], self.cache.pop(k)))
             keys = hard
 
     def _dynamic(self, pool, keys, limit):
@@ -104,11 +115,26 @@ class LeafSearch:
                 time.sleep(0.05)
 
     def run(self, leaves, pool, on_save=lambda: None, deadline=float("inf"), tol=1.0) -> bool:
-        """``leaves``: [(Depot, Satelliten)]. True, wenn alle Knoten erledigt sind."""
+        """``leaves``: [(Depot, Satelliten)]. True, wenn alle Knoten erledigt sind.
+
+        Ein nicht fertig gelöstes Lager geht mit gültiger Obergrenze ein; oft reicht das. Nur wenn am Ende
+        Fälle offen sind, werden ihre Lager mit der vierfachen Zeit erneut gerechnet.
+        """
+        while not self._run(leaves, pool, on_save, deadline, tol):
+            if time.time() > deadline or not self.unsolved:
+                return False
+            ws = {w for d, Z, _, _ in self.unsolved for w in (d, *Z)}
+            if not self._reopen(lambda k, r: k[0] in ws):
+                return False
+            leaves = list(dict.fromkeys((d, Z) for d, Z, _, _ in self.unsolved))
+            self.unsolved, self.limit = [], 4 * self.limit
+            self.log(f"{len(leaves)} Fälle offen, neuer Versuch mit {self.limit:,.0f} s je Lager")
+        return True
+
+    def _run(self, leaves, pool, on_save, deadline, tol) -> bool:
         t0 = time.time()
         nodes = [(d, tuple(Z), {}) for d, Z in leaves]
         level = 0
-        self.nodes_done = 0
         while nodes:
             need, keep = {}, []
             for d, Z, forb in nodes:

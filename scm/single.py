@@ -24,6 +24,7 @@ from .global_opt import INF, THR, Problem, _bits, _lp, run_lp
 I32 = np.int32
 NONE = (np.array([], I32), np.array([]))
 ART = 1e5         # Strafe für unerfüllte Vorgaben; jeder Wert > 0 lässt die LP-Schranke gültig
+START_GAP = 1500.0  # EUR/Jahr; ist die übertragene Lösung schlechter, wird eine eigene Startlösung gesucht
 MIP_TOL = 0.5     # EUR/Jahr; wird zur Schranke addiert
 
 
@@ -146,6 +147,25 @@ def transfer(P: Problem, w: int, forb: int, plan) -> tuple[float, list] | None:
     return float(val), out
 
 
+def transfer_routes(P: Problem, w: int, forb: int, plans) -> dict[int, float]:
+    """Einzelne Fahrten anderer Lager als Routen von Lager w: nur erreichbare Märkte, notfalls einer weniger."""
+    W = P.wh[w]
+    loc = {i: b for b, i in enumerate(W.stores) if not forb >> b & 1}
+    out: dict[int, float] = {}
+
+    def add(mine):
+        t = transfer(P, w, forb, [[W.stores[b] for b in mine]]) if mine else None
+        if t and t[1]:
+            out[t[1][0][0]] = t[1][0][1]
+        return bool(t)
+
+    for tour in {tuple(sorted(loc[i] for i in s if i in loc)) for plan in plans for s in plan}:
+        if not add(tour):
+            for b in tour:
+                add(tuple(x for x in tour if x != b))
+    return out
+
+
 def solve_single(P: Problem, w: int, forb: int = 0, *, start=None, plans=(), limit: float = 1e9, log=None,
                  max_routes: int = 300_000, max_labels: int = 30_000_000, width0: float = 400.0) -> Single:
     """Exakt bis auf MIP_TOL, solange ``limit`` Sekunden reichen; ``ub`` ist in jedem Fall gültig."""
@@ -178,6 +198,17 @@ def solve_single(P: Problem, w: int, forb: int = 0, *, start=None, plans=(), lim
 
     root(n0)
     root(n0 + 1)
+    if u0 - best.lb > START_GAP:                     # Startlösung aus den bisher erzeugten Routen
+        for m, km in transfer_routes(P, w, forb, plans).items():
+            lp.add(m, km)
+        for N in (n0, n0 + 1, n0 - 1):
+            if N > 0:
+                left = limit - (time.time() - t0)
+                v, _, tr = _milp(lp, N, list(lp.have), list(lp.have.values()), max(1.0, min(20.0, left)))
+                if v > best.lb:
+                    best.lb, best.trips = v, tr
+        if log:
+            log(f"  Lager {w}: LP {u0:,.0f}, Startlösung aus {len(lp.have)} Routen {best.lb:,.0f}")
     opened = set()
     while heap and -heap[0][0] > best.lb + MIP_TOL:
         if time.time() - t0 > limit:

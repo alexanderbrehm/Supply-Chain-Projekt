@@ -32,7 +32,12 @@ int price(int n, const double* D, const double* prize, double fixed, double kmc,
   const double H = horizon + 1e-6;  // minimal großzügig: Obermenge der zulässigen Touren
   const double EPS = 1e-7;
   std::vector<int> cand;
-  for (int i = 0; i < n; i++) if (prize[i] > 0 && 2 * d(0, i + 1) + svc <= H) cand.push_back(i);
+  // Ein Markt mit prize <= -kmc * tri verbessert keine Tour (Weglassen verlängert sie um höchstens tri).
+  // Für die beste Tour darf er fehlen, bei der Aufzählung (mode 0) nicht: Dort zählt jede Tour > thr.
+  double gain = 0;
+  for (int i = 0; i < n; i++) gain += std::max(0.0, prize[i]);
+  const double least = mode ? -kmc * tri - 1e-9 : thr + std::min(0.0, fixed) - gain - 1.0;
+  for (int i = 0; i < n; i++) if (prize[i] > least && 2 * d(0, i + 1) + svc <= H) cand.push_back(i);
   *best = -1e300; *n_labels = 0; *relax = 1e300;
   if (cand.empty()) return 0;
   const int m = (int)cand.size();

@@ -71,14 +71,15 @@ class Warehouse:
         self.kmc = WEEKS_PER_YEAR * visits * p["transporter_kosten_pro_km"]
 
     def price(self, prize: np.ndarray, thr: float = 1e-6, *, max_out: int = 30,
-              mode: int = 1, max_labels: int = 20_000_000) -> Priced:
+              mode: int = 1, max_labels: int = 20_000_000, extra: float = 0.0) -> Priced:
+        """``extra``: zusätzliche Fixkosten je Tour (z. B. Preis der Fahrtenzahl)."""
         if Warehouse._f is None:
             Warehouse._f = staticmethod(_load())
         prize = np.ascontiguousarray(prize, dtype=np.float64)
         best, nl, rx = ct.c_double(), ct.c_long(), ct.c_double()
         m = np.zeros(max_out, np.uint64); v = np.zeros(max_out); km = np.zeros(max_out)
         s = np.full((max_out, MAX_STOPS), -1, np.int8)
-        k = Warehouse._f(self.n, self.D.ctypes.data, prize.ctypes.data, self.fixed, self.kmc, self.svc,
+        k = Warehouse._f(self.n, self.D.ctypes.data, prize.ctypes.data, self.fixed + extra, self.kmc, self.svc,
                          self.horizon, self.tri, thr, mode, max_labels, max_out,
                          ct.addressof(best), m.ctypes.data, v.ctypes.data, km.ctypes.data, s.ctypes.data,
                          ct.addressof(nl), ct.addressof(rx))

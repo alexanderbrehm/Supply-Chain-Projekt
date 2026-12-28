@@ -20,7 +20,7 @@ def data():
 def brute(data, W, prize):
     """Alle Marktmengen mit exakter TSP-Tour (unabhängig vom C++-Code)."""
     out = {}
-    pos = [k for k in range(W.n) if prize[k] > 0]
+    pos = [k for k in range(W.n) if prize[k] > -1e5]
     for size in range(1, len(pos) + 1):
         for s in combinations(pos, size):
             ids = [W.stores[k] for k in s]
@@ -39,10 +39,10 @@ def test_pricing_matches_enumeration(data, seed):
         W = Warehouse(data, int(rng.choice(data.region_ids)), tri)
         if W.n >= 9:
             break
-    prize = np.zeros(W.n)
+    prize = np.full(W.n, -1e6)
     near = np.argsort(W.D[0, 1:])[: 2 * 9]            # nahe Märkte => lange Touren
     pick = rng.choice(near, min(9, len(near)), replace=False)
-    prize[pick] = rng.uniform(3000, 45000, len(pick))
+    prize[pick] = rng.uniform(-6000, 45000, len(pick))     # auch Märkte, die Wert kosten
     ref = brute(data, W, prize)
     best = max(ref.values())
     for thr in (best - 1.0, best - 15000.0):

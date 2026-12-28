@@ -42,6 +42,7 @@ def brute(P, ws, pick):
     """MILP über alle Teilmengen (Reihenfolge per Permutation) – unabhängig vom Label-Pricing."""
     h = highspy.Highs()
     h.setOptionValue("output_flag", False)
+    h.setOptionValue("threads", 1)          # wie im Löser, sonst Konflikt im HiGHS-Scheduler
     h.setOptionValue("mip_rel_gap", 0.0)
     a = {(i, w): h.addBinary() for i in pick for w in ws if i in P.spos[w]}
     visits = {k: [] for k in a}

@@ -9,3 +9,4 @@ __pycache__/
 Texte/
 UB_WING_*.pdf
 Projektdateien/*.pdf
+results/global_state.*

@@ -104,9 +104,8 @@ def solve_milp(
         initial = None
     if initial is not None and not relax_integrality:
         pool = _with_initial_routes(data, pool, initial)
-    warehouses = sorted({r.warehouse for r in pool})
-    if depot not in warehouses:
-        raise ValueError(f"depot {depot} has no routes in the pool")
+    # Das Depot darf auch nur Satelliten versorgen, ohne selbst Märkte zu beliefern.
+    warehouses = sorted({r.warehouse for r in pool} | {depot})
 
     routes_by_store: dict[int, list[tuple[int, Route]]] = {i: [] for i in stores}
     routes_by_warehouse: dict[int, list[tuple[int, Route]]] = {w: [] for w in warehouses}

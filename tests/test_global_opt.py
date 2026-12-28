@@ -76,3 +76,19 @@ def test_bound_dominates_known_solution(data):
         for w in net.warehouses():      # übrige Lager tragen >= 0 bei
             g[P.ids.index(w)] = warehouse_bound(P, w, pi, {}, 20_000)[1]
         assert P.upper_bounds(pi, g)[P.ids.index(net.depot)] >= profit - 1e-6
+
+
+def test_milp_without_dual_bound_proves_nothing(monkeypatch):
+    """Zeitlimit ohne Solver-Schranke darf die Obergrenze eines Depots nicht senken."""
+    from types import SimpleNamespace
+
+    import scm.milp
+    from scm.global_opt import GlobalSearch
+
+    for dual, want in ((float("inf"), np.inf), (float("-inf"), np.inf), (120.0, 120.0)):
+        res = SimpleNamespace(breakdown={"profit": 100.0}, dual_bound=dual, network=None, status="kTimeLimit")
+        monkeypatch.setattr(scm.milp, "solve_milp", lambda *a, _r=res, **k: _r)
+        gs = GlobalSearch.__new__(GlobalSearch)
+        gs.data, gs.workers, gs.nets, gs.lb, gs.log = None, 1, {}, 200.0, lambda s: None
+        gs.routes_of = lambda *a: []
+        assert gs._milp(1, {}, 1.0, "Test") == want

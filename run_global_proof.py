@@ -48,18 +48,20 @@ def main() -> int:
     b = evaluate(data, gs.best)
     ub = gs.global_ub()
     net = gs.best
+    stalled = not done and all(d in gs.stuck for d in gs.open_depots(a.tolerance))
     save_json(a.out, {
         "depot": net.depot, "satellites": sorted(net.satellites), "stores": sorted(net.stores),
         "assignment": {str(k): v for k, v in sorted(net.assignment.items())},
         "routes": {str(w): r for w, r in sorted(net.routes.items())},
-        "breakdown": b, "proof_complete": done, "global_upper_bound": ub if np.isfinite(ub) else None, "tolerance_eur": a.tolerance,
+        "breakdown": b, "proof_complete": done, "stalled": stalled,
+        "global_upper_bound": ub if np.isfinite(ub) else None, "tolerance_eur": a.tolerance,
         "start_profit": start_profit, "rounds": gs.rounds, "runtime_s": gs.elapsed,
         "columns": sum(map(len, gs.cols.values())),
         "open_depots": gs.open_depots(a.tolerance),
         "depot_bounds": {str(w): float(gs.ub[k]) if np.isfinite(gs.ub[k]) else None
                          for k, w in enumerate(gs.P.ids)},
     })
-    log(f"{'BEWEIS FERTIG' if done else 'ZEITBUDGET ERREICHT'}: Gewinn {b['profit']:,.2f} EUR, "
+    log(f"{'BEWEIS FERTIG' if done else 'VERFAHREN AUSGEREIZT' if stalled else 'ZEITBUDGET ERREICHT'}: Gewinn {b['profit']:,.2f} EUR, "
         f"Obergrenze {ub:,.2f} EUR, Depot {net.depot}, Satelliten {sorted(net.satellites)}, "
         f"{len(net.stores)} Märkte, Lücke {(ub/gs.lb-1)*100:.2f} %, {gs.elapsed/60:.1f} min")
     return 0 if done else 3

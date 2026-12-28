@@ -400,8 +400,8 @@ class GlobalSearch:
         finally:
             highspy.Highs.resetGlobalScheduler(True)
         profit = res.breakdown["profit"]
-        dep = self.data.depot_cost(d)
-        bound = max(profit, res.objective + res.mip_gap * abs(res.objective + dep))
+        # Bei Zeitlimit vor der ersten LP-Lösung hat HiGHS noch keine Schranke (±inf): nichts bewiesen.
+        bound = max(profit, res.dual_bound) if np.isfinite(res.dual_bound) else np.inf
         if d not in self.nets or profit > evaluate(self.data, self.nets[d])["profit"]:
             self.nets[d] = res.network
         self.log(f"  MILP Depot {d} ({what}): {len(cols)} Lager, {sum(map(len, cols.values()))} Routen -> "

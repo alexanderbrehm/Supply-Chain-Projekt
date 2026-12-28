@@ -15,7 +15,7 @@ if [ "$1" != "--start" ]; then
     python3 -c "
 import json,sys; r=json.load(open('$T/out/global_best.json'))
 print('Gewinn', r['breakdown']['profit'], 'Obergrenze', r['global_upper_bound'], 'Beweis fertig', r['proof_complete'], 'offene Depots', len(r['open_depots']))
-sys.exit(10 if r['proof_complete'] else 0)" || { echo "Beweis fertig - nichts zu tun."; exit 0; }
+sys.exit(10 if r['proof_complete'] or r.get('stalled') else 0)" || { echo "Beweis fertig oder Verfahren ausgereizt - kein Neustart."; exit 0; }
   fi
   [ -f "$T/out/global_state.pkl" ] || { echo "FEHLER: kein Zwischenstand im Output - bitte prüfen, kein automatischer Neustart."; exit 1; }
   cp "$T/out/global_state.pkl" "$T/ds/"

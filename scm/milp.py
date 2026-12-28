@@ -32,6 +32,7 @@ class MilpResult:
     n_routes: int
     n_variables: int
     n_constraints: int
+    dual_bound: float = float("inf")    # bewiesene Obergrenze des Gewinns; inf = noch keine
 
 
 @dataclass
@@ -365,6 +366,7 @@ def solve_milp(
         n_routes=len(pool),
         n_variables=len(y) + len(z) + len(lam) + len(a),
         n_constraints=n_cons,
+        dual_bound=float(info.mip_dual_bound) - data.depot_cost(depot),
     )
 
 

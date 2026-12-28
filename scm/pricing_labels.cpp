@@ -32,12 +32,24 @@ int price(int n, const double* D, const double* prize, double fixed, double kmc,
   const double H = horizon + 1e-6;  // minimal großzügig: Obermenge der zulässigen Touren
   const double EPS = 1e-7;
   std::vector<int> cand;
-  // Ein Markt mit prize <= -kmc * tri verbessert keine Tour (Weglassen verlängert sie um höchstens tri).
-  // Für die beste Tour darf er fehlen, bei der Aufzählung (mode 0) nicht: Dort zählt jede Tour > thr.
-  double gain = 0;
-  for (int i = 0; i < n; i++) gain += std::max(0.0, prize[i]);
-  const double least = mode ? -kmc * tri - 1e-9 : thr + std::min(0.0, fixed) - gain - 1.0;
-  for (int i = 0; i < n; i++) if (prize[i] > least && 2 * d(0, i + 1) + svc <= H) cand.push_back(i);
+  if (mode) {
+    // Kleinster Umweg über Markt j: Ist prize[j] <= kmc * Umweg, verbessert j keine Tour mit weiteren Märkten
+    // (Weglassen ist mindestens so gut); allein gefahren wird j extra geprüft.
+    for (int j = 0; j < n; j++) {
+      if (2 * d(0, j + 1) + svc > H) continue;
+      double det = 1e300;
+      for (int a = 0; a <= n; a++) if (a != j + 1) for (int b = a + 1; b <= n; b++) if (b != j + 1)
+        det = std::min(det, d(a, j + 1) + d(j + 1, b) - d(a, b));
+      // Hin- und Rückweg vom Lager zu einem einzelnen anderen Markt ist mit abgedeckt (a = 0, b = Markt).
+      if (prize[j] > kmc * det - 1e-9 || prize[j] - fixed - 2 * kmc * d(0, j + 1) > thr) cand.push_back(j);
+    }
+  } else {
+    // Aufzählung: Jede Tour > thr zählt, auch mit Märkten, die Wert kosten.
+    double gain = 0;
+    for (int i = 0; i < n; i++) gain += std::max(0.0, prize[i]);
+    const double least = thr + std::min(0.0, fixed) - gain - 1.0;
+    for (int i = 0; i < n; i++) if (prize[i] > least && 2 * d(0, i + 1) + svc <= H) cand.push_back(i);
+  }
   *best = -1e300; *n_labels = 0; *relax = 1e300;
   if (cand.empty()) return 0;
   const int m = (int)cand.size();

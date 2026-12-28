@@ -12,13 +12,13 @@ die beste Lösung nicht übertrifft.
 """
 from __future__ import annotations
 
+import heapq
 import time
 from dataclasses import dataclass, field
 
-import highspy
 import numpy as np
 
-from .global_opt import INF, Problem, _bits, _lp, _work
+from .global_opt import INF, Problem, _bits, _lp, _work, run_lp
 
 I32 = np.int32
 BLOCK = 1e6      # Preis, der einen Markt für ein Lager sperrt
@@ -85,9 +85,7 @@ class NodeLP:
             self.h.addCol(P.value(w, m, km), 0.0, INF, len(r), r, np.ones(len(r)))
 
     def solve(self):
-        self.h.run()
-        if self.h.getModelStatus() != highspy.HighsModelStatus.kOptimal:
-            raise RuntimeError(f"Knoten-LP: {self.h.getModelStatus().name}")
+        run_lp(self.h, "Knoten-LP")
         s = self.h.getSolution()
         self.x = np.array(s.col_value)
         pi = np.array(s.row_dual)[: self.ns]
@@ -142,12 +140,53 @@ def bound_node(P, d, node: Node, cols: dict, lb: float, pool, labels=1_000_000, 
         if best[0] <= lb or best[0] - val < tol:
             break
     lp.solve()
-    return min(best[0], node.bound), best[1], best[2], best[3], lp
+    return (*best, lp)
 
 
 def fix_by_cost(node: Node, bound: float, r: dict, lb: float):
-    """Lager, die bei den gefundenen Preisen nicht (z0) bzw. sicher (z1) in einer besseren Lösung sind."""
+    """Lager, die bei den gefundenen Preisen nicht (z0) bzw. sicher (z1) in einer besseren Lösung sind.
+
+    ``bound`` muss die Schranke zu genau den Preisen sein, aus denen ``r`` stammt.
+    """
     gap = bound - lb
     cand = tuple(w for w in node.cand if w in node.z1 or r[w] >= -gap)
     z1 = node.z1 | {w for w in cand if r[w] > gap}
     return cand, z1
+
+
+def satellite_leaves(P, d, root, cols, lb, pool, queue=None, deadline=float("inf"), log=print, on_save=lambda q, l: None):
+    """Alle Satelliten-Auswahlen von Depot d, die ``lb`` noch übertreffen könnten.
+
+    ``root`` = (Schranke, pi, g) der Wurzel. Liefert (Blätter [(Schranke, Satelliten)], offene Knoten).
+    """
+    di = P.ids.index(d)
+    if queue is None:
+        ub, pi, g = root
+        r = {w: g[k] - P.F[di, k] for k, w in enumerate(P.ids) if w != d}
+        b0 = float(pi.sum() - P.dep[di] + max(0.0, g[di]) + sum(max(0.0, v) for v in r.values()))
+        queue = ([(-ub, 0, Node(pi, ub, tuple(w for w in r if r[w] >= lb - b0)))], [])
+    q, leaves = queue
+    heapq.heapify(q)
+    cnt, n, t0 = max([x[1] for x in q], default=0) + 1, 0, time.time()
+    while q and time.time() < deadline:
+        nd = heapq.heappop(q)[2]
+        n += 1
+        b, pi, r, _, lp = bound_node(P, d, nd, cols, lb, pool)
+        if min(b, nd.bound) > lb:
+            cand, z1 = fix_by_cost(nd, b, r, lb)
+            b = min(b, nd.bound)
+            z, free = lp.z(), [w for w in cand if w not in z1]
+            if not free:
+                leaves.append((b, tuple(sorted(z1))))
+            else:
+                frac = [w for w in free if 1e-5 < z[w] < 1 - 1e-5]
+                w = (max(frac, key=lambda w: min(z[w], 1 - z[w])) if frac
+                     else max(free, key=lambda w: (z[w] > 0.5, r[w])))
+                for zz, cc in ((z1 | {w}, cand), (z1, tuple(x for x in cand if x != w))):
+                    heapq.heappush(q, (-b, cnt, Node(pi, b, cc, frozenset(zz), nd.forb, nd.must, nd.depth + 1)))
+                    cnt += 1
+        if n % 10 == 0 or not q:
+            log(f"  Depot {d}: {n} Knoten, {len(q)} offen, {len(leaves)} Satelliten-Auswahlen übrig, "
+                f"Schranke {max([-x[0] for x in q] + [x[0] for x in leaves], default=lb):,.2f}, {time.time()-t0:.0f} s")
+        on_save(q, leaves)
+    return leaves, q

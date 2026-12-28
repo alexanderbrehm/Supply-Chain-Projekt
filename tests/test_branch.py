@@ -101,3 +101,30 @@ def test_node_bound_never_below_known_network(monkeypatch):
     b, pi, r, g, _ = bound_node(P, net.depot, node, {w: {} for w in P.ids}, -np.inf, Serial(), tol=200.0)
     assert profit <= b < profit + 2e4
     assert lagrange(P, P.ids.index(net.depot), node, pi, g)[0] == pytest.approx(b)
+
+
+def test_satellite_leaves_cover_every_better_choice(monkeypatch):
+    """Auf einer Handvoll Lager: Jede Auswahl, deren Schranke ``lb`` übertrifft, bleibt als Blatt übrig."""
+    from scm.branch import satellite_leaves
+
+    P = Problem(DATA)
+    monkeypatch.setattr(global_opt, "_P", P)
+    d, some = 667, (61, 63, 272, 273)
+    di = P.ids.index(d)
+    # Startpreise so hoch, dass alle übrigen Lager wertlos sind: Fallunterscheidung nur über ``some``
+    P.F[di, [k for k, w in enumerate(P.ids) if w not in some]] = 1e9
+    cols = {w: {} for w in P.ids}
+    full = {}
+    for k in range(len(some) + 1):
+        for Z in itertools.combinations(some, k):
+            nd = Node(np.zeros(len(P.stores)), np.inf, Z, frozenset(Z))
+            full[Z] = bound_node(P, d, nd, cols, -np.inf, Serial(), tol=5.0)[0]
+    lb = sorted(full.values())[-4] - 100.0
+    pi = np.zeros(len(P.stores))
+    g = np.array([_work((w, pi, {}, 1_000_000))[1] if w in (d, *some) else 0.0 for w in P.ids])
+    ub = float(P.upper_bounds(pi, g)[di])
+    leaves, q = satellite_leaves(P, d, (ub, pi, g), cols, lb, Serial(), log=lambda *_: None)
+    assert not q
+    got = {z for _, z in leaves}
+    assert {Z for Z, v in full.items() if v > lb + 25.0} <= got
+    assert len(got) < len(full)

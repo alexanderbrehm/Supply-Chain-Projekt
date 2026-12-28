@@ -48,7 +48,7 @@ def main() -> int:
     b = evaluate(data, gs.best)
     ub = gs.global_ub()
     net = gs.best
-    stalled = not done and all(d in gs.stuck for d in gs.open_depots(a.tolerance))
+    stalled = not done and time.time() < t0 + a.max_hours * 3600    # Lagerproblem im Zeitlimit nicht gelöst
     save_json(a.out, {
         "depot": net.depot, "satellites": sorted(net.satellites), "stores": sorted(net.stores),
         "assignment": {str(k): v for k, v in sorted(net.assignment.items())},
@@ -57,7 +57,7 @@ def main() -> int:
         "global_upper_bound": ub if np.isfinite(ub) else None, "tolerance_eur": a.tolerance,
         "start_profit": start_profit, "rounds": gs.rounds, "runtime_s": gs.elapsed,
         "columns": sum(map(len, gs.cols.values())),
-        "open_depots": gs.open_depots(a.tolerance),
+        "open_depots": [] if done else gs.open_depots(a.tolerance),
         "depot_bounds": {str(w): float(gs.ub[k]) if np.isfinite(gs.ub[k]) else None
                          for k, w in enumerate(gs.P.ids)},
     })

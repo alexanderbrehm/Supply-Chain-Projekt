@@ -25,18 +25,19 @@ def _init(data):
 
 
 def _job(a):
-    (w, forb), start, limit = a
+    (w, forb), plans, limit = a
     lines = []
-    r = solve_single(_P, w, forb, start=start, limit=limit, log=lines.append)
+    r = solve_single(_P, w, forb, plans=plans, limit=limit, log=lines.append)
     return (w, forb), r, lines
 
 
 class LeafSearch:
-    def __init__(self, P: Problem, lb: float, cache=None, log=print, limit=3600.0):
+    def __init__(self, P: Problem, lb: float, cache=None, log=print, limit=1500.0):
         self.P, self.lb, self.log, self.limit = P, lb, log, limit
         self.cache: dict[tuple[int, int], Single] = cache if cache is not None else {}
         self.best = None                  # (Depot, [(w, Marktmenge, km)])
         self.unsolved: list = []
+        self.proved = lb                  # am Ende bewiesen: kein geprüfter Fall liegt darüber
 
     def lookup(self, w: int, forb: int) -> Single | None:
         """Bekannter Wert; gilt auch, wenn die Lösung mit weniger Sperren die neuen Sperren schon einhält."""
@@ -48,12 +49,59 @@ class LeafSearch:
                     break
         return r
 
+    def upper(self, w: int, forb: int) -> float:
+        """Obergrenze ohne neue Rechnung: Zusätzliche Sperren können den Bestwert nur senken."""
+        return min((r.ub for (v, f), r in self.cache.items() if v == w and f & forb == f), default=float("inf"))
+
     def bound(self, d, Z, forb):
         P = self.P
         di = P.ids.index(d)
         fixed = float(P.dep[di] + sum(P.F[di, P.ids.index(w)] for w in Z))
         rs = {w: self.lookup(w, forb.get(w, 0)) for w in (d, *Z)}
         return rs, fixed
+
+    def plans(self, w: int):
+        """Tourenpläne bereits gelöster Lager, die Lager w auch fahren könnte (nächste zuerst)."""
+        P = self.P
+        near = sorted((float(P.data.d(w, v)), v, f) for (v, f), r in self.cache.items() if r.trips)
+        out = []
+        for _, v, f in near[:12]:
+            p = [tuple(P.wh[v].stores[b] for b in _bits(m)) for m, _ in self.cache[v, f].trips]
+            if p not in out:
+                out.append(p)
+        return out
+
+    def _solve(self, pool, keys):
+        """Erst alle Lagerprobleme mit kurzem Zeitlimit, dann die schweren mit den Plänen der Nachbarn."""
+        keys = sorted(keys, key=lambda k: self.P.wh[k[0]].n)
+        for limit in (min(60.0, self.limit), self.limit):
+            hard = []
+            if not hasattr(pool, "apply_async"):          # seriell (Tests)
+                results = (_job((k, self.plans(k[0]), limit)) for k in keys)
+            else:
+                results = self._dynamic(pool, keys, limit)
+            for k, r, lines in results:
+                if r.ub > r.lb + 2 * MIP_TOL and limit < self.limit:
+                    hard.append(k)
+                    self.cache[k] = r                      # Teillösung dient anderen als Startplan
+                else:
+                    yield k, r, lines
+            for k in hard:
+                del self.cache[k]
+            keys = hard
+
+    def _dynamic(self, pool, keys, limit):
+        keys, running = list(keys), []
+        while keys or running:
+            while keys and len(running) < pool._processes:
+                k = keys.pop(0)
+                running.append(pool.apply_async(_job, ((k, self.plans(k[0]), limit),)))
+            ready = [x for x in running if x.ready()]
+            for x in ready:
+                running.remove(x)
+                yield x.get()
+            if not ready:
+                time.sleep(0.05)
 
     def run(self, leaves, pool, on_save=lambda: None, deadline=float("inf"), tol=1.0) -> bool:
         """``leaves``: [(Depot, Satelliten)]. True, wenn alle Knoten erledigt sind."""
@@ -62,14 +110,20 @@ class LeafSearch:
         level = 0
         self.nodes_done = 0
         while nodes:
-            need = {}
+            need, keep = {}, []
             for d, Z, forb in nodes:
+                fixed = float(self.P.dep[self.P.ids.index(d)] + sum(self.P.F[self.P.ids.index(d), self.P.ids.index(w)] for w in Z))
+                if sum(self.upper(w, forb.get(w, 0)) for w in (d, *Z)) - fixed <= self.lb + tol:
+                    self.nodes_done += 1
+                    self.proved = max(self.proved, self.lb + tol)
+                    continue
+                keep.append((d, Z, forb))
                 for w in (d, *Z):
                     if self.lookup(w, forb.get(w, 0)) is None:
                         need[w, forb.get(w, 0)] = None
+            nodes = keep
             self.log(f"Stufe {level}: {len(nodes)} Fälle, {len(need)} Lagerprobleme zu lösen")
-            jobs = [(k, {}, self.limit) for k in sorted(need, key=lambda k: -self.P.wh[k[0]].n)]
-            for k, r, _lines in pool.imap_unordered(_job, jobs, chunksize=1):
+            for k, r, _lines in self._solve(pool, list(need)):
                 self.cache[k] = r
                 self.log(f"[{time.time()-t0:6.0f}s] Lager {k[0]} (gesperrt {[self.P.wh[k[0]].stores[b] for b in _bits(k[1])]}): "
                          f"{r.lb:,.2f} .. {r.ub:,.2f} EUR, {len(r.trips)} Fahrten, {r.seconds:.0f} s")
@@ -82,6 +136,7 @@ class LeafSearch:
                 ub = sum(r.ub for r in rs.values()) - fixed
                 self.nodes_done += 1
                 if ub <= self.lb + tol:
+                    self.proved = max(self.proved, ub)
                     continue
                 serve: dict[int, list[int]] = {}
                 for w, r in rs.items():
@@ -97,6 +152,7 @@ class LeafSearch:
                         self.lb = v
                         self.best = (d, [(w, m, km) for w, r in rs.items() for m, km in r.trips])
                         self.log(f"*** bessere Lösung {v:,.2f} EUR: Depot {d}, Satelliten {sorted(Z)}")
+                    self.proved = max(self.proved, ub)
                     if ub > v + tol + MIP_TOL * len(rs):
                         self.unsolved.append((d, Z, forb, ub))
                         self.log(f"!!! nicht geschlossen: Depot {d}, {sorted(Z)}: {v:,.2f} .. {ub:,.2f}")

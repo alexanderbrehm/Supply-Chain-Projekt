@@ -1,0 +1,213 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Cloning into '/tmp/repo'...
+Cloning into '/tmp/repo'...
+Cloning into '/tmp/repo'...
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Kerne: 4
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+.....................................................                                              [100%].                                              [100%]
+27 passed in 159.61s (0:02:39)
+27 passed in 159.61s (0:02:39)
+Start von vorn
+[     22s] Startpool: 162227 Routen, Startlösung 2,674,041.47 EUR
+[     58s]     Runde 1: LP 2,550,413 | Schranke 4,417,887 (min 4,417,887) | 11+25 s, max 3 s (Lager 68)
+[     92s]     Runde 2: LP 2,624,936 | Schranke 4,279,157 (min 4,279,157) | 10+24 s, max 3 s (Lager 540)
+[    316s] Depot 667: LP 2,679,944.85, Schranke 2,680,030.74 | beste Lösung 2,674,041.47 | Obergrenze 3,519,196.98 | LP offen 671 | 14 Runden, 294 s
+[    333s]     Runde 15: LP 2,619,144 | Schranke 3,248,035 (min 3,248,035) | 7+11 s, max 1 s (Lager 72)
+[    344s]     Runde 16: LP 2,619,144 | Schranke 3,129,253 (min 3,129,253) | 1+11 s, max 1 s (Lager 77)
+[    427s] Depot 119: LP 2,619,143.72, Schranke 2,620,695.08 | beste Lösung 2,674,041.47 | Obergrenze 3,471,731.02 | LP offen 661 | 9 Runden, 111 s
+[    442s]     Runde 24: LP 2,586,091 | Schranke 3,176,286 (min 3,176,286) | 3+12 s, max 1 s (Lager 94)
+[    454s]     Runde 25: LP 2,586,279 | Schranke 2,973,290 (min 2,973,290) | 1+12 s, max 1 s (Lager 93)
+[    544s] Depot 540: LP 2,587,100.37, Schranke 2,588,748.89 | beste Lösung 2,674,041.47 | Obergrenze 3,362,392.88 | LP offen 585 | 9 Runden, 117 s
+[    568s]     Runde 33: LP 2,633,310 | Schranke 3,216,490 (min 3,216,490) | 13+11 s, max 1 s (Lager 77)
+[    580s]     Runde 34: LP 2,633,334 | Schranke 3,056,507 (min 3,056,507) | 0+11 s, max 1 s (Lager 77)
+[    688s] Depot 273: LP 2,633,691.65, Schranke 2,633,799.77 | beste Lösung 2,674,041.47 | Obergrenze 3,198,313.03 | LP offen 510 | 11 Runden, 144 s
+[    707s]     Runde 44: LP 2,631,413 | Schranke 3,310,880 (min 3,198,313) | 7+12 s, max 1 s (Lager 259)
+[    721s]     Runde 45: LP 2,631,413 | Schranke 2,899,016 (min 2,899,016) | 1+14 s, max 3 s (Lager 72)
+[    770s] Depot 61: LP 2,631,413.05, Schranke 2,637,559.55 | beste Lösung 2,674,041.47 | Obergrenze 3,116,610.37 | LP offen 399 | 5 Runden, 82 s
+[    794s]     Runde 49: LP 2,603,790 | Schranke 3,113,005 (min 3,113,005) | 13+11 s, max 1 s (Lager 72)
+[    805s]     Runde 50: LP 2,603,790 | Schranke 3,032,944 (min 3,032,944) | 0+11 s, max 1 s (Lager 84)
+[    902s] Depot 501: LP 2,603,872.90, Schranke 2,604,405.86 | beste Lösung 2,674,041.47 | Obergrenze 2,941,490.98 | LP offen 346 | 10 Runden, 133 s
+[    914s]     Runde 59: LP 2,617,779 | Schranke 3,013,681 (min 2,941,491) | 2+10 s, max 1 s (Lager 77)
+[    926s]     Runde 60: LP 2,617,779 | Schranke 2,831,812 (min 2,831,812) | 0+12 s, max 3 s (Lager 72)
+[    962s] Depot 248: LP 2,617,778.90, Schranke 2,625,007.01 | beste Lösung 2,674,041.47 | Obergrenze 2,897,827.93 | LP offen 248 | 5 Runden, 60 s
+[    992s]     Runde 64: LP 2,573,931 | Schranke 3,054,050 (min 2,897,828) | 19+10 s, max 1 s (Lager 77)
+[   1004s]     Runde 65: LP 2,573,931 | Schranke 2,724,635 (min 2,724,635) | 0+12 s, max 3 s (Lager 77)
+[   1031s] Depot 429: LP 2,573,931.31, Schranke 2,584,372.52 | beste Lösung 2,674,041.47 | Obergrenze 2,870,873.17 | LP offen 231 | 4 Runden, 69 s
+[   1049s]     Runde 68: LP 2,597,496 | Schranke 3,023,262 (min 2,870,873) | 8+10 s, max 1 s (Lager 77)
+[   1062s]     Runde 69: LP 2,597,496 | Schranke 2,768,885 (min 2,768,885) | 0+13 s, max 3 s (Lager 72)
+[   1100s] Depot 641: LP 2,597,496.47, Schranke 2,603,547.21 | beste Lösung 2,674,041.47 | Obergrenze 2,828,896.12 | LP offen 192 | 5 Runden, 70 s
+[   1113s]     Runde 73: LP 2,619,835 | Schranke 2,992,068 (min 2,828,896) | 2+10 s, max 1 s (Lager 94)
+[   1125s]     Runde 74: LP 2,619,835 | Schranke 2,796,358 (min 2,796,358) | 0+12 s, max 3 s (Lager 72)
+[   1500s] Depot 25: LP 2,619,834.67, Schranke 2,619,834.69 | beste Lösung 2,674,041.47 | Obergrenze 2,821,009.39 | LP offen 169 | 35 Runden, 399 s
+[   1514s]     Runde 108: LP 2,592,294 | Schranke 2,945,962 (min 2,821,009) | 4+10 s, max 1 s (Lager 77)
+[   1526s]     Runde 109: LP 2,592,294 | Schranke 2,718,939 (min 2,718,939) | 0+11 s, max 3 s (Lager 77)
+[   1641s] Depot 234: LP 2,592,294.20, Schranke 2,592,361.88 | beste Lösung 2,674,041.47 | Obergrenze 2,801,261.11 | LP offen 156 | 12 Runden, 142 s
+[   1655s]     Runde 120: LP 2,548,933 | Schranke 3,004,692 (min 2,801,261) | 3+10 s, max 1 s (Lager 77)
+[   1668s]     Runde 121: LP 2,548,933 | Schranke 2,756,846 (min 2,756,846) | 0+12 s, max 3 s (Lager 72)
+[   1691s] Depot 319: LP 2,548,933.43, Schranke 2,671,003.23 | beste Lösung 2,674,041.47 | Obergrenze 2,785,298.41 | LP offen 144 | 4 Runden, 50 s
+[   1704s]     Runde 124: LP 2,595,200 | Schranke 2,937,394 (min 2,785,298) | 2+10 s, max 1 s (Lager 72)
+[   1716s]     Runde 125: LP 2,595,200 | Schranke 2,696,250 (min 2,696,250) | 1+11 s, max 3 s (Lager 77)
+[   1739s] Depot 251: LP 2,595,199.71, Schranke 2,670,484.74 | beste Lösung 2,674,041.47 | Obergrenze 2,753,760.26 | LP offen 132 | 4 Runden, 47 s
+[   1758s]     Runde 128: LP 2,574,162 | Schranke 2,879,141 (min 2,753,760) | 10+10 s, max 1 s (Lager 77)
+[   1770s]     Runde 129: LP 2,574,162 | Schranke 2,697,248 (min 2,697,248) | 0+11 s, max 3 s (Lager 77)
+[   1834s] Depot 209: LP 2,574,161.91, Schranke 2,574,991.42 | beste Lösung 2,674,041.47 | Obergrenze 2,750,016.14 | LP offen 130 | 7 Runden, 95 s
+[   1850s]     Runde 135: LP 2,565,169 | Schranke 2,960,581 (min 2,750,016) | 6+11 s, max 1 s (Lager 546)
+[   1863s]     Runde 136: LP 2,572,512 | Schranke 2,719,377 (min 2,719,377) | 1+12 s, max 2 s (Lager 77)
+[   1937s] Depot 619: LP 2,575,731.10, Schranke 2,576,346.17 | beste Lösung 2,674,041.47 | Obergrenze 2,747,887.57 | LP offen 106 | 8 Runden, 103 s
+[   1950s]     Runde 143: LP 2,605,975 | Schranke 2,949,445 (min 2,747,888) | 3+10 s, max 1 s (Lager 77)
+[   1962s]     Runde 144: LP 2,605,975 | Schranke 2,719,478 (min 2,719,478) | 0+11 s, max 3 s (Lager 77)
+[   1999s] Depot 655: LP 2,605,975.05, Schranke 2,607,409.44 | beste Lösung 2,674,041.47 | Obergrenze 2,743,969.90 | LP offen 89 | 5 Runden, 62 s
+[   2015s]     Runde 148: LP 2,600,945 | Schranke 3,026,422 (min 2,743,970) | 6+10 s, max 1 s (Lager 77)
+[   2027s]     Runde 149: LP 2,600,945 | Schranke 2,719,186 (min 2,719,186) | 0+11 s, max 3 s (Lager 77)
+[   2369s] Depot 420: LP 2,600,945.32, Schranke 2,600,945.35 | beste Lösung 2,674,041.47 | Obergrenze 2,743,509.87 | LP offen 86 | 32 Runden, 370 s
+[   2387s]     Runde 180: LP 2,627,360 | Schranke 2,974,265 (min 2,743,510) | 7+11 s, max 2 s (Lager 84)
+[   2399s]     Runde 181: LP 2,627,360 | Schranke 2,744,829 (min 2,743,510) | 0+12 s, max 3 s (Lager 72)
+[   2412s] Depot 84: LP 2,627,360.47, Schranke 2,627,360.49 | beste Lösung 2,674,041.47 | Obergrenze 2,731,594.92 | LP offen 65 | 3 Runden, 43 s
+[   2426s]     Runde 183: LP 2,582,110 | Schranke 2,998,100 (min 2,731,595) | 4+10 s, max 1 s (Lager 77)
+[   2438s]     Runde 184: LP 2,582,110 | Schranke 2,754,262 (min 2,731,595) | 1+12 s, max 3 s (Lager 72)
+[   2456s] Depot 181: LP 2,582,109.70, Schranke 2,582,109.72 | beste Lösung 2,674,041.47 | Obergrenze 2,729,768.11 | LP offen 62 | 3 Runden, 44 s
+[   2467s]     Runde 186: LP 2,637,378 | Schranke 2,970,663 (min 2,729,768) | 2+10 s, max 1 s (Lager 77)
+[   2480s]     Runde 187: LP 2,637,378 | Schranke 2,782,549 (min 2,729,768) | 0+12 s, max 3 s (Lager 72)
+[   2497s] Depot 29: LP 2,637,377.83, Schranke 2,637,377.85 | beste Lösung 2,674,041.47 | Obergrenze 2,726,782.23 | LP offen 44 | 3 Runden, 41 s
+[   2508s]     Runde 189: LP 2,672,215 | Schranke 3,007,817 (min 2,726,782) | 2+10 s, max 1 s (Lager 77)
+[   2520s]     Runde 190: LP 2,672,215 | Schranke 2,786,182 (min 2,726,782) | 0+11 s, max 3 s (Lager 72)
+[   2533s] Depot 664: LP 2,672,215.11, Schranke 2,672,215.13 | beste Lösung 2,674,041.47 | Obergrenze 2,702,765.16 | LP offen 38 | 3 Runden, 36 s
+[   2544s]     Runde 192: LP 2,620,064 | Schranke 2,991,435 (min 2,702,765) | 1+10 s, max 1 s (Lager 72)
+[   2556s]     Runde 193: LP 2,620,064 | Schranke 2,737,649 (min 2,702,765) | 1+12 s, max 3 s (Lager 72)
+[   2569s] Depot 649: LP 2,620,064.27, Schranke 2,620,064.30 | beste Lösung 2,674,041.47 | Obergrenze 2,701,873.53 | LP offen 31 | 3 Runden, 36 s
+[   2587s]     Runde 195: LP 2,571,672 | Schranke 2,911,094 (min 2,701,874) | 8+10 s, max 1 s (Lager 77)
+[   2599s]     Runde 196: LP 2,571,672 | Schranke 2,693,483 (min 2,693,483) | 0+12 s, max 3 s (Lager 77)
+[   2647s] Depot 223: LP 2,571,672.03, Schranke 2,572,997.79 | beste Lösung 2,674,041.47 | Obergrenze 2,700,861.53 | LP offen 28 | 6 Runden, 78 s
+[   2660s]     Runde 201: LP 2,664,595 | Schranke 3,077,896 (min 2,700,862) | 3+10 s, max 1 s (Lager 72)
+[   2673s]     Runde 202: LP 2,664,595 | Schranke 2,773,134 (min 2,700,862) | 0+13 s, max 3 s (Lager 84)
+[   2688s] Depot 21: LP 2,664,595.31, Schranke 2,664,595.33 | beste Lösung 2,674,041.47 | Obergrenze 2,700,299.26 | LP offen 26 | 3 Runden, 41 s
+[   2699s]     Runde 204: LP 2,678,432 | Schranke 3,026,145 (min 2,700,299) | 1+10 s, max 1 s (Lager 77)
+[   2711s]     Runde 205: LP 2,678,432 | Schranke 2,793,930 (min 2,700,299) | 0+12 s, max 3 s (Lager 72)
+[   2725s] Depot 668: LP 2,678,431.68, Schranke 2,678,431.70 | beste Lösung 2,674,041.47 | Obergrenze 2,695,686.69 | LP offen 18 | 3 Runden, 37 s
+[   2737s]     Runde 207: LP 2,551,314 | Schranke 3,031,098 (min 2,695,687) | 2+10 s, max 1 s (Lager 72)
+[   2750s]     Runde 208: LP 2,551,314 | Schranke 2,679,369 (min 2,679,369) | 0+12 s, max 3 s (Lager 87)
+[   2762s] Depot 255: LP 2,551,314.27, Schranke 2,668,710.62 | beste Lösung 2,674,041.47 | Obergrenze 2,695,052.46 | LP offen 17 | 3 Runden, 37 s
+[   2777s]     Runde 210: LP 2,606,495 | Schranke 3,038,976 (min 2,695,052) | 5+10 s, max 1 s (Lager 77)
+[   2789s]     Runde 211: LP 2,606,495 | Schranke 2,723,715 (min 2,695,052) | 0+12 s, max 3 s (Lager 72)
+[   2803s] Depot 238: LP 2,606,495.00, Schranke 2,606,495.02 | beste Lösung 2,674,041.47 | Obergrenze 2,693,737.75 | LP offen 16 | 3 Runden, 41 s
+[   2816s]     Runde 213: LP 2,586,665 | Schranke 2,946,669 (min 2,693,738) | 3+10 s, max 1 s (Lager 71)
+[   2829s]     Runde 214: LP 2,586,665 | Schranke 2,716,456 (min 2,693,738) | 1+12 s, max 3 s (Lager 72)
+[   2842s] Depot 609: LP 2,586,664.85, Schranke 2,586,664.87 | beste Lösung 2,674,041.47 | Obergrenze 2,693,592.12 | LP offen 14 | 3 Runden, 39 s
+[   2853s]     Runde 216: LP 2,666,667 | Schranke 3,035,294 (min 2,693,592) | 1+10 s, max 1 s (Lager 77)
+[   2865s]     Runde 217: LP 2,666,667 | Schranke 2,777,673 (min 2,693,592) | 0+12 s, max 3 s (Lager 72)
+[   2878s] Depot 41: LP 2,666,666.81, Schranke 2,666,666.83 | beste Lösung 2,674,041.47 | Obergrenze 2,685,688.81 | LP offen 13 | 3 Runden, 36 s
+[   2890s]     Runde 219: LP 2,584,207 | Schranke 2,970,430 (min 2,685,689) | 1+10 s, max 1 s (Lager 77)
+[   2901s]     Runde 220: LP 2,584,207 | Schranke 2,710,438 (min 2,685,689) | 0+11 s, max 3 s (Lager 72)
+[   2915s] Depot 252: LP 2,584,206.76, Schranke 2,584,206.78 | beste Lösung 2,674,041.47 | Obergrenze 2,683,897.51 | LP offen 8 | 3 Runden, 36 s
+[   2925s]     Runde 222: LP 2,644,720 | Schranke 3,008,048 (min 2,683,898) | 1+10 s, max 1 s (Lager 77)
+[   2937s]     Runde 223: LP 2,644,720 | Schranke 2,753,135 (min 2,683,898) | 0+11 s, max 3 s (Lager 72)
+[   2950s] Depot 31: LP 2,644,719.87, Schranke 2,644,719.89 | beste Lösung 2,674,041.47 | Obergrenze 2,682,779.83 | LP offen 6 | 3 Runden, 35 s
+[   2964s]     Runde 225: LP 2,592,306 | Schranke 3,009,436 (min 2,682,780) | 4+10 s, max 1 s (Lager 77)
+[   2976s]     Runde 226: LP 2,592,306 | Schranke 2,721,112 (min 2,682,780) | 1+11 s, max 3 s (Lager 72)
+[   2990s] Depot 658: LP 2,592,305.95, Schranke 2,592,305.97 | beste Lösung 2,674,041.47 | Obergrenze 2,682,142.83 | LP offen 5 | 3 Runden, 40 s
+[   3001s]     Runde 228: LP 2,648,878 | Schranke 3,027,366 (min 2,682,143) | 1+10 s, max 1 s (Lager 77)
+[   3013s]     Runde 229: LP 2,648,878 | Schranke 2,759,508 (min 2,682,143) | 0+12 s, max 3 s (Lager 72)
+[   3026s] Depot 461: LP 2,648,877.82, Schranke 2,648,877.84 | beste Lösung 2,674,041.47 | Obergrenze 2,680,030.74 | LP offen 4 | 3 Runden, 36 s
+[   3039s]     Runde 231: LP 2,565,030 | Schranke 3,044,085 (min 2,679,335) | 3+10 s, max 1 s (Lager 77)
+[   3052s]     Runde 232: LP 2,565,030 | Schranke 2,695,046 (min 2,679,335) | 0+12 s, max 3 s (Lager 72)
+[   3065s] Depot 413: LP 2,565,030.25, Schranke 2,565,030.28 | beste Lösung 2,674,041.47 | Obergrenze 2,680,030.74 | LP offen 3 | 3 Runden, 39 s
+[   3079s]     Runde 234: LP 2,646,752 | Schranke 3,057,277 (min 2,678,418) | 4+10 s, max 1 s (Lager 77)
+[   3091s]     Runde 235: LP 2,646,752 | Schranke 2,759,301 (min 2,678,418) | 0+12 s, max 3 s (Lager 72)
+[   3105s] Depot 37: LP 2,646,752.09, Schranke 2,646,752.11 | beste Lösung 2,674,041.47 | Obergrenze 2,680,030.74 | LP offen 2 | 3 Runden, 40 s
+[   3375s]   Depot 667: 10 Knoten, 9 offen, 1 Satelliten-Auswahlen übrig, Schranke 2,679,954.16, 270 s
+[   3501s]   Depot 667: 20 Knoten, 17 offen, 2 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 396 s
+[   3608s]   Depot 667: 30 Knoten, 21 offen, 5 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 503 s
+[   3748s]   Depot 667: 40 Knoten, 25 offen, 8 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 643 s
+[   3918s]   Depot 667: 50 Knoten, 29 offen, 10 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 813 s
+[   4053s]   Depot 667: 60 Knoten, 31 offen, 14 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 948 s
+[   4134s]   Depot 667: 70 Knoten, 31 offen, 18 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1029 s
+[   4230s]   Depot 667: 80 Knoten, 31 offen, 21 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1125 s
+[   4295s]   Depot 667: 90 Knoten, 31 offen, 24 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1189 s
+[   4343s]   Depot 667: 100 Knoten, 25 offen, 31 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1238 s
+[   4385s]   Depot 667: 110 Knoten, 23 offen, 37 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1279 s
+[   4549s]   Depot 667: 120 Knoten, 25 offen, 41 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1444 s
+[   4682s]   Depot 667: 130 Knoten, 19 offen, 48 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1577 s
+[   4725s]   Depot 667: 140 Knoten, 17 offen, 52 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1620 s
+[   4745s]   Depot 667: 150 Knoten, 19 offen, 56 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1640 s
+[   4794s]   Depot 667: 160 Knoten, 13 offen, 63 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1689 s
+[   4838s]   Depot 667: 170 Knoten, 9 offen, 67 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1733 s
+[   4903s]   Depot 667: 180 Knoten, 5 offen, 71 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1798 s
+[   4907s]   Depot 667: 185 Knoten, 0 offen, 74 Satelliten-Auswahlen übrig, Schranke 2,679,944.87, 1801 s
+[   5028s]   Depot 668: 10 Knoten, 7 offen, 1 Satelliten-Auswahlen übrig, Schranke 2,678,431.69, 121 s
+[   5131s]   Depot 668: 20 Knoten, 13 offen, 3 Satelliten-Auswahlen übrig, Schranke 2,678,431.69, 224 s
+[   5274s]   Depot 668: 30 Knoten, 15 offen, 7 Satelliten-Auswahlen übrig, Schranke 2,678,431.69, 367 s
+[   5455s]   Depot 668: 40 Knoten, 17 offen, 10 Satelliten-Auswahlen übrig, Schranke 2,678,431.69, 548 s
+[   5596s]   Depot 668: 50 Knoten, 19 offen, 13 Satelliten-Auswahlen übrig, Schranke 2,678,431.69, 689 s
+[   5675s]   Depot 668: 60 Knoten, 15 offen, 19 Satelliten-Auswahlen übrig, Schranke 2,678,431.69, 768 s
+[   5759s]   Depot 668: 70 Knoten, 9 offen, 25 Satelliten-Auswahlen übrig, Schranke 2,678,431.69, 853 s
+[   5812s]   Depot 668: 79 Knoten, 0 offen, 33 Satelliten-Auswahlen übrig, Schranke 2,678,431.69, 906 s
+[   5813s] Stufe 0: 107 Fälle, 29 Lagerprobleme zu lösen
+[   5818s] [     5s] Lager 667 (gesperrt []): 256,458.65 .. 256,458.65 EUR, 3 Fahrten, 0 s
+[   5818s] [     5s] Lager 122 (gesperrt []): 219,840.74 .. 219,840.74 EUR, 9 Fahrten, 0 s
+[   5818s] [     5s] Lager 131 (gesperrt []): 208,546.14 .. 208,546.14 EUR, 9 Fahrten, 0 s
+[   5818s] [     5s] Lager 119 (gesperrt []): 208,502.10 .. 208,502.10 EUR, 9 Fahrten, 0 s
+[   5818s] [     5s] Lager 115 (gesperrt []): 208,385.41 .. 208,385.41 EUR, 9 Fahrten, 0 s
+[   5818s] [     5s] Lager 668 (gesperrt []): 254,835.32 .. 254,835.32 EUR, 3 Fahrten, 0 s
+[   5825s] [    12s] Lager 579 (gesperrt []): 578,812.89 .. 578,812.89 EUR, 8 Fahrten, 7 s
+[   5829s] [    16s] Lager 540 (gesperrt []): 570,924.33 .. 570,924.33 EUR, 8 Fahrten, 11 s
+[   5834s] [    22s] Lager 56 (gesperrt []): 913,771.87 .. 913,771.87 EUR, 8 Fahrten, 17 s
+[   5837s] [    24s] Lager 57 (gesperrt []): 913,449.26 .. 913,449.26 EUR, 8 Fahrten, 19 s
+[   5851s] [    39s] Lager 61 (gesperrt []): 917,457.45 .. 917,457.45 EUR, 11 Fahrten, 15 s
+[   5855s] [    43s] Lager 60 (gesperrt []): 914,072.74 .. 914,072.74 EUR, 8 Fahrten, 21 s
+[   5866s] [    53s] Lager 63 (gesperrt []): 917,883.31 .. 917,883.31 EUR, 11 Fahrten, 14 s
+[   5866s] [    54s] Lager 78 (gesperrt []): 918,189.04 .. 918,189.04 EUR, 11 Fahrten, 11 s
+[   5866s] [    54s] Lager 461 (gesperrt []): 701,267.45 .. 701,267.45 EUR, 12 Fahrten, 1 s
+[   5867s] [    54s] Lager 421 (gesperrt []): 703,119.15 .. 703,119.15 EUR, 12 Fahrten, 0 s
+[   5867s] [    54s] Lager 455 (gesperrt []): 701,228.12 .. 701,228.12 EUR, 12 Fahrten, 0 s
+[   5869s] [    56s] Lager 419 (gesperrt []): 691,747.30 .. 691,747.30 EUR, 11 Fahrten, 2 s
+[   5877s] [    64s] Lager 270 (gesperrt []): 1,045,872.13 .. 1,045,872.13 EUR, 10 Fahrten, 10 s
+[   5882s] [    69s] Lager 274 (gesperrt []): 1,043,968.23 .. 1,043,968.23 EUR, 10 Fahrten, 5 s
+[   5883s] [    71s] Lager 271 (gesperrt []): 1,044,657.49 .. 1,044,657.49 EUR, 10 Fahrten, 15 s
+[   5889s] [    77s] Lager 275 (gesperrt []): 1,043,662.49 .. 1,043,662.49 EUR, 10 Fahrten, 5 s
+[   5890s] [    77s] Lager 276 (gesperrt []): 1,044,724.13 .. 1,044,724.13 EUR, 10 Fahrten, 8 s
+[   5896s] [    83s] Lager 278 (gesperrt []): 1,035,742.32 .. 1,035,742.32 EUR, 10 Fahrten, 6 s
+[   5898s] [    85s] Lager 277 (gesperrt []): 1,039,327.49 .. 1,039,327.49 EUR, 11 Fahrten, 8 s
+[   5899s] [    86s] Lager 272 (gesperrt []): 1,045,817.22 .. 1,045,817.22 EUR, 10 Fahrten, 15 s
+[   5902s] [    90s] Lager 273 (gesperrt []): 1,039,975.66 .. 1,039,975.66 EUR, 11 Fahrten, 13 s
+[   5993s] [   181s] Lager 77 (gesperrt []): 911,414.94 .. 911,414.94 EUR, 8 Fahrten, 91 s
+[   7425s] [  1613s] Lager 69 (gesperrt []): 0.00 .. 911,238.48 EUR, 0 Fahrten, 1523 s
+[   7426s] !!! nicht geschlossen: Depot 667, [69, 122, 272, 461, 579]: 1,783,361.41 .. 2,694,599.89
+[   7426s] Stufe 1: 210 Fälle, 9 Lagerprobleme zu lösen
+[   7426s] [  1613s] Lager 667 (gesperrt [18]): 166,468.11 .. 166,468.11 EUR, 3 Fahrten, 0 s
+[   7426s] [  1613s] Lager 668 (gesperrt [18]): 164,107.35 .. 164,107.35 EUR, 3 Fahrten, 0 s
+[   7451s] [  1639s] Lager 57 (gesperrt [18]): 885,885.23 .. 885,885.23 EUR, 5 Fahrten, 25 s
+[   7464s] [  1651s] Lager 56 (gesperrt [18]): 886,005.35 .. 886,005.35 EUR, 5 Fahrten, 38 s
+[   7475s] [  1662s] Lager 61 (gesperrt [18]): 888,714.53 .. 888,714.53 EUR, 8 Fahrten, 24 s
+[   7482s] [  1669s] Lager 60 (gesperrt [18]): 885,894.38 .. 885,894.38 EUR, 5 Fahrten, 56 s
+[   7484s] [  1671s] Lager 63 (gesperrt [18]): 888,951.62 .. 888,951.62 EUR, 8 Fahrten, 20 s
+[   7486s] [  1673s] Lager 78 (gesperrt [18]): 889,005.11 .. 889,005.11 EUR, 8 Fahrten, 11 s
+[   7585s] [  1773s] Lager 77 (gesperrt [18]): 883,267.47 .. 883,267.47 EUR, 5 Fahrten, 98 s
+[   7585s] Stufe 2: 26 Fälle, 5 Lagerprobleme zu lösen
+[   7585s] [  1773s] Lager 667 (gesperrt [19]): 191,433.93 .. 191,433.93 EUR, 3 Fahrten, 0 s
+[   7585s] [  1773s] Lager 668 (gesperrt [19]): 189,083.47 .. 189,083.47 EUR, 3 Fahrten, 0 s
+[   7614s] [  1802s] Lager 78 (gesperrt [18, 19]): 885,826.03 .. 885,826.03 EUR, 5 Fahrten, 29 s
+[   7616s] [  1804s] Lager 61 (gesperrt [18, 19]): 885,962.74 .. 885,962.74 EUR, 5 Fahrten, 31 s
+[   7728s] [  1915s] Lager 63 (gesperrt [18, 19]): 885,995.63 .. 885,995.63 EUR, 5 Fahrten, 67 s
+[   7728s] VERFAHREN AUSGEREIZT: Gewinn 2,674,041.47 EUR, Obergrenze 2,680,030.74 EUR, Depot 667, Satelliten [61, 122, 272, 461, 579], 108 Märkte, Lücke 0.22 %, 128.7 min
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 28431 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 303499 bytes to __results__.html

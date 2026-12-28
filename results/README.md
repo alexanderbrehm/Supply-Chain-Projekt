@@ -2,14 +2,21 @@
 
 Alle Werte sind Jahreswerte in EUR.  Die JSON-Dateien enthalten Netz,
 Gewinnaufschlüsselung sowie Solver-Status, MIP-Gap und Laufzeit.  Die
-**Referenzlösung ist `milp_best.json`** (Depotsuche über alle 671 Regionen).
+**beste Lösung ist `global_best.json`**: das bewiesene globale Optimum des
+Modells (Toleranz 1 EUR/Jahr).  `milp_best.json` ist die frühere Referenz,
+optimal nur für ihren Routenpool; darauf beruhen noch die Robustheitsläufe.
 
 | Datei | Inhalt | Wesentliche Kennzahlen |
 |---|---|---|
 | `baseline.json` | Baseline-Netz und -Bewertung | 2.312.476,868 EUR; Depot 379; 120 Märkte; 60 Fahrten/Woche; 170,0 s |
 | `milp_104.json` | MILP mit 108 Lagerkandidaten (Sensitivität) | 2.348.584,150 EUR; 112 Märkte; 57 Fahrten; Pool 66.758; `kOptimal`, Gap 0; 170,0 s |
 | `milp_200.json` | MILP mit 202 Lagerkandidaten (Sensitivität) | 2.400.886,572 EUR; 111 Märkte; 54 Fahrten; Pool 103.063; `kOptimal`, Gap 0; 480,7 s |
-| **`milp_best.json`** | **Referenz: Depotsuche über alle Depots und Lager** | **2.551.279,42 EUR**; Depot 664; Satelliten 77, 122, 271, 419, 574; 117 Märkte, 57 Fahrten; Pool 162.227; `kOptimal`, Gap 0; 402,9 s; zertifiziert über alle 665 nutzbaren Depots |
+| **`global_best.json`** | **Globales Optimum über alle Depots, Satelliten und Routen** | **2.674.041,47 EUR**, Obergrenze 2.674.042,47 EUR; Depot 667; Satelliten 61, 122, 272, 461, 579; 108 Märkte, 47 Fahrten; 111,6 min; `depot_bounds` = Obergrenze je Depot |
+| `global_proof.log` | Log des Beweislaufs (zwei Etappen, aneinandergehängt) | 669 Depots durch Schranken erledigt; 104 Satelliten-Auswahlen für 667 und 668, 338 Fälle, alle erledigt |
+| `global_proof_cases.json` | Satelliten-Auswahlen und Einzelwerte der Lager aus dem Beweis | Lager 69 ohne Sperre nur als Intervall, die Obergrenze genügt |
+| `kaggle/` | Zweiter Lauf auf Kaggle, Codestand vor der letzten Korrektur | gleiches Netz, 2.674.041,47 EUR; dieselben 669 Depots ausgeschlossen; **kein** vollständiger Beweis (Lager 69 im Zeitlimit offen, Obergrenze 2.680.030,74 EUR) |
+| `global_start.json` | Startnetz des Beweislaufs (aus der vorangegangenen Suche) | 2.674.041,47 EUR; im Beweis nicht übertroffen |
+| `milp_best.json` | Frühere Referenz: Depotsuche über alle Depots und Lager | 2.551.279,42 EUR; Depot 664; Satelliten 77, 122, 271, 419, 574; 117 Märkte, 57 Fahrten; Pool 162.227; `kOptimal`, Gap 0; 402,9 s; zertifiziert über alle 665 nutzbaren Depots |
 | `depot_search.json` / `.log` | LP-Schranke je Depot (starkes Modell) und exakt gelöste Depots | 665 Schranken; 318 über dem Wert von Depot 379; nur Depot 664 musste exakt gelöst werden |
 | `milp_640.json` | Früherer Lauf: Depot fest 379, 640 nicht-dominierte Lagerkandidaten | 2.422.985,098 EUR; 115 Märkte, 57 Fahrten; Pool 159.060; `kOptimal`, Gap 0; 567,7 s; Satelliten 84, 122, 271, 419, 574 |
 | `candidates_640.json` | Pareto-Front der Lagerkandidaten | 640 nicht-dominierte Regionen; 31 dominiert, Dominanzketten geprüft |
@@ -40,13 +47,17 @@ Gewinnaufschlüsselung sowie Solver-Status, MIP-Gap und Laufzeit.  Die
 
 * Der Referenzlauf `milp_best.json` ist optimal für den erzeugten Routenpool
   über **alle Depots und alle Lagerregionen**.  Nicht bewiesen ist er über
-  alle theoretisch möglichen Routen.
+  alle theoretisch möglichen Routen; `global_best.json` ist um
+  122.762 EUR besser.
+* Der Beweis zu `global_best.json` ist ein Computerbeweis in normaler
+  Gleitkommagenauigkeit und gilt für die Modellannahmen der Haupt-README.
+  Wiederholen: `run_global_proof.py --start results/global_start.json`.
 * Der 640er-Lauf ist optimal für seinen Routenpool und **alle 671
   Lagerregionen** bei festem Depot 379.  Die 31 dominierten Regionen sind
   beweisbar ersetzbar; die 640 nicht-dominierten Regionen sind
   kandidatenvollständig.  Ein globaler Beweis über **alle theoretisch
-  möglichen Routen** und **alle 671 Depots** ist nicht erbracht; siehe
-  Abschnitt 4 der Haupt-README.
+  möglichen Routen** und **alle 671 Depots** ist mit diesem Lauf nicht
+  erbracht, sondern erst mit `global_best.json`.
 * Der 202er-Lauf ist **nicht** kandidatenvollständig: 443 nicht-dominierte
   Regionen fehlen dort.  Er bleibt als Sensitivität erhalten.
 * Der 640er-Beweis nutzt eine Relaxation der Routenmultiplizitäten (`λ`
